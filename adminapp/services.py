@@ -17,6 +17,7 @@ def dictfetchone(cursor):
     return dict(zip(columns, row))
 
 
+# faculty
 def get_faculties():
     with closing(connection.cursor()) as cursor:
         cursor.execute("""SELECT * from adminapp_faculty""")
@@ -24,6 +25,7 @@ def get_faculties():
         return faculties
 
 
+# group
 def get_groups():
     with closing(connection.cursor()) as cursor:
         cursor.execute("""SELECT adminapp_group.id, adminapp_group.name, adminapp_faculty.name as faculty
@@ -33,6 +35,7 @@ def get_groups():
         return groups
 
 
+# kafedra
 def get_kafedra():
     with closing(connection.cursor()) as cursor:
         cursor.execute("""SELECT * from adminapp_kafedra""")
@@ -40,6 +43,7 @@ def get_kafedra():
         return kafedra
 
 
+# subject
 def get_subject():
     with closing(connection.cursor()) as cursor:
         cursor.execute("""SELECT * from adminapp_subject""")
@@ -47,6 +51,7 @@ def get_subject():
         return subjects
 
 
+# teacher
 def get_teacher():
     with closing(connection.cursor()) as cursor:
         cursor.execute("""SELECT adminapp_teacher.id, adminapp_teacher.first_name, adminapp_teacher.last_name,
@@ -57,6 +62,7 @@ def get_teacher():
         return teachers
 
 
+# student
 def get_student():
     with closing(connection.cursor()) as cursor:
         cursor.execute("""SELECT adminapp_student.id, adminapp_student.first_name, adminapp_student.last_name, 

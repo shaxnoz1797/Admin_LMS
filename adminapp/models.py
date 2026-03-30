@@ -2,6 +2,8 @@ from django.db import models
 
 
 # Create your models here.
+
+# faculty
 class Faculty(models.Model):
     name = models.CharField(max_length=100, null=False, blank=False)
 
@@ -9,6 +11,7 @@ class Faculty(models.Model):
         return self.name
 
 
+# kafedra
 class Kafedra(models.Model):
     name = models.CharField(max_length=100, null=False, blank=False)
 
@@ -16,6 +19,8 @@ class Kafedra(models.Model):
         return self.name
 
 
+
+# subject
 class Subject(models.Model):
     name = models.CharField(max_length=100, null=False, blank=False)
 
@@ -23,6 +28,8 @@ class Subject(models.Model):
         return self.name
 
 
+
+# teacher
 class Teacher(models.Model):
     first_name = models.CharField(max_length=100, null=False, blank=False)
     last_name = models.CharField(max_length=100, null=False, blank=False)
@@ -31,6 +38,8 @@ class Teacher(models.Model):
     kafedra = models.ForeignKey(Kafedra, null=True, on_delete=models.SET_NULL)
 
 
+
+# group
 class Group(models.Model):
     name = models.CharField(max_length=100, null=False, blank=False)
     faculty = models.ForeignKey(Faculty, null=True, on_delete=models.SET_NULL)
@@ -39,6 +48,7 @@ class Group(models.Model):
         return self.name
 
 
+# student
 class Student(models.Model):
     first_name = models.CharField(max_length=100, null=False, blank=False)
     last_name = models.CharField(max_length=100, null=False, blank=False)
